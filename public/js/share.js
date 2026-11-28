@@ -51,7 +51,7 @@
                 // 這個監看看不到那些學生，所以要明講（以前悄悄換掉，老師只覺得「沒反應」）
                 const sent = window._sendQuizLinks && window._sendQuizLinks.shareId;
                 if (sent && sent !== shareId) {
-                    lqAlert('你發出代碼或連結之後，題目或作答方式有改過，這裡監看的是新的一份。請按「發送給學生」重新發一次，學生用新代碼進來才看得到。');
+                    lqAlert('你發出代碼或連結之後，題目或作答方式有改過，這裡監看的是新的一份。請按「給學生寫」重新發一次，學生用新代碼進來才看得到。');
                 }
                 const url = liveDashboardUrl(shareId);
                 if (newTab) newTab.location.href = url; else window.open(url, '_blank');
@@ -203,7 +203,7 @@
                 switchSheet(window.sharedMode === 'student' ? 'answer' : 'key');
                 applySharedViewChrome();
                 if (window.sharedMode === 'key' && window.shareStripped) {
-                    lqAlert('這條家長連結缺少答案金鑰，看不到答案。請老師在「發送給學生」視窗的「家長與老師」頁籤重新複製家長連結。');
+                    lqAlert('這條家長連結缺少答案金鑰，看不到答案。請老師在「給學生寫」視窗的「家長與老師」頁籤重新複製家長連結。');
                 }
             } catch (e) {
                 document.getElementById('paperContainer').innerHTML = "<div class='text-center text-white py-20 text-lg'>❌ 載入失敗：" + escapeHtml(e.message) + "</div>";
@@ -367,7 +367,7 @@
             if (students.length === 0) {
                 body.innerHTML = "<div class='lq-card p-4 text-center text-gray-500'>" +
                     "<img src='assets/illust/waiting-students.webp' alt='' class='lq-illust' style='max-width:15rem' width='640' height='480' loading='lazy'>" +
-                    "還沒有學生進來。學生一點開連結或輸入代碼進來，就會出現在這裡。<br>若學生已經進去了還是空的：請確認他用的是「發送給學生」視窗現在顯示的代碼或連結（改過題目或作答方式後要重新發送）</div>";
+                    "還沒有學生進來。學生一點開連結或輸入代碼進來，就會出現在這裡。<br>若學生已經進去了還是空的：請確認他用的是「給學生寫」視窗現在顯示的代碼或連結（改過題目或作答方式後要重新發送）</div>";
                 return;
             }
             students.sort((a, b) => (b.answered || 0) - (a.answered || 0));

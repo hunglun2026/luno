@@ -528,7 +528,8 @@
                 if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '⏳ 評分中…'; }
                 const ok = await serverGradeFetch(items.map(function (_, i) { return i; }));
                 window.__grading = false;
-                if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '🏁 交卷看成績'; }
+                // 成功時按鈕保持停用到畫面換成成績為止：後面還要等 AI 批改，這段時間再按會重複交卷（交接模式會記兩筆）
+                if (!ok && submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '🏁 交卷看成績'; }
                 if (!ok) { lqAlert('連線不穩，還沒交卷成功。你的答案都還在，請再按一次「交卷看成績」。'); return; }
             }
             window.gradedDetails = {};

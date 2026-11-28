@@ -37,7 +37,7 @@
   .pp-btn { padding: 10px 16px; border-radius: 10px; font-weight: 700; border: 2px solid transparent; cursor: pointer; }
   .pp-btn-main { background: #10b981; color: #fff; }
   .pp-btn-ghost { background: #fff; color: #475569; border-color: #e5e7eb; }
-  .pp-in { border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 8px; font-size: 14px; }
+  .pp-in { border: 1px solid #cbd5e1; border-radius: 8px; padding: 6px 8px; font-size: 16px; }   /* 16px：iOS 聚焦時不會自動放大頁面 */
 
   /* 手機作答（2026-11-05）：放大卷面可橫向捲動；選項點擊範圍加大；輸入框 16px 以上，iOS 才不會一點就自動縮放 */
   .pp-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }

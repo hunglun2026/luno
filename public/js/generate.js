@@ -293,14 +293,14 @@
             allItems = vetItems(allItems, qtWantKind(plan.typeVal));
             ptRehome(allItems, beforeVet);   // 閱讀題組的第一題若被剔除，文章要交給同組下一題
             if (allItems.length === 0) {
-                throw new Error("AI回傳的內容無法解析成題目格式，請重新嘗試出題一次（通常是暫時性問題）");
+                throw new Error("AI 回傳的內容無法解析成題目格式，請重新嘗試出題一次（通常是暫時性問題）");
             }
             normalizeScores(allItems);
             if (allItems.length < rawCount) {
                 lqAlert("已自動剔除 " + (rawCount - allItems.length) + " 題有問題的題目（選項重複、答案對不到選項、配對或排序的項目不合格，或解析前後矛盾）。若題數不足可以「重新出題」再試一次");
             }
             if (parseFailBatches.length > 0) {
-                lqAlert("⚠️ 第 " + parseFailBatches.join("、") + " 批題目AI回傳格式異常已略過，其餘題目正常產生。若題數不足可以「重新出題」再試一次");
+                lqAlert("⚠️ 第 " + parseFailBatches.join("、") + " 批題目 AI 回傳格式異常已略過，其餘題目正常產生。若題數不足可以「重新出題」再試一次");
             }
 
             // 這兩行一定要在 renderPaperFixed／switchSheet 之前：

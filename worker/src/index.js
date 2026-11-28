@@ -39,6 +39,14 @@ const GENERATE_MAX_PARTS = 40;
 // 學生識別碼：裝置 ID（UUID 或 數字-隨機字串）或 u<帳號編號>，只准這些字元，不能夾 ' " / 之類
 const ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 
+// 原卷的「裝置 ID」來自請求標頭，是請求方自己填的。帳號學生的 ID 是 "u" 加流水號（u5），
+// 若允許標頭填 u5，就能冒充帳號 5 的學生蓋掉作答、讀走作答與手寫（2026-11-28 對抗審查）。
+// 真的裝置 ID 是隨機 UUID，所以長得像帳號代號的一律不當裝置 ID。
+function deviceClientId(request) {
+  const c = (request.headers.get("X-Client-Id") || "").trim();
+  return /^u\d+$/.test(c) ? "" : c;
+}
+
 // 不用登入的寫入端點(分享、結果)的每 IP 每小時上限,擋灌爆 KV 儲存。IP 來自 Cloudflare 標頭,偽造不了。
 // 學校常共用同一個對外 IP,所以上限抓寬鬆:正常用法離上限很遠。回傳 false 就是已超過。
 async function ipWriteAllowed(request, env, name, limit) {
@@ -617,7 +625,7 @@ async function handleLiveProgressPost(request, env) {
 
     // D1 沒有 TTL，順手清掉逾期的列。只在剛開始作答時做(answered <= 1)，
     // 避免每次上報都多跑一次 DELETE
-    if (answered <= 1) {
+    if (answered <= 1 || Math.random() < 0.05) {   // 另外每 20 筆上報抽一次清，才符合隱私聲明的 8 小時
       await env.DB.prepare("DELETE FROM live_progress WHERE updated_at < ?")
         .bind(updatedAt - LIVE_PROGRESS_TTL_SECONDS * 1000)
         .run();
@@ -1060,7 +1068,7 @@ async function handleGenerate(request, env) {
       if (batchIndex === 0) {
         // 訪客限次數：這裡只檢查，真的通過冷卻才扣（被冷卻擋下的重按不算一次）
         const isGuest = !(await verifySession(request, env));
-        const guestKey = `guestgen:${clientId || ip}:${Math.floor(now / 86400000)}`;
+        const guestKey = `guestgen:${clientId || ip}:${Math.floor((now + 8 * 3600000) / 86400000)}`;   // 以臺灣時間（UTC+8）換日;
         const guestUsed = isGuest ? parseInt((await env.COOLDOWN_KV.get(guestKey)) || "0", 10) : 0;
         if (isGuest && guestUsed >= GUEST_DAILY_GENERATE_LIMIT) {
           return new Response(JSON.stringify({ error: { code: "GUEST_LIMIT", message: "訪客模式今天的出題次數用完了，登入教師帳號就能繼續使用" } }), {
@@ -2515,7 +2523,7 @@ async function handlePaperSubmit(request, env, paperId) {
   const body = safeParse(raw, null);
   if (!body) return json({ error: { message: "格式錯誤" } }, 400);
 
-  const clientId = (request.headers.get("X-Client-Id") || "").trim();
+  const clientId = deviceClientId(request);
   const session = await verifySession(request, env);
   // 以前直接信 body.studentId：任何人填別人的 "u5" 就能蓋掉那位學生的作答（也會拿來組 R2 路徑）。
   // 現在只收「等於自己的裝置 ID 或自己的帳號代號」，其他一律退回自己的
@@ -2626,7 +2634,7 @@ async function handlePaperSubmissionList(request, env, paperId) {
 // ---- 單筆作答：老師看得到，學生看得到自己的，家長看得到已連結孩子的 ----
 async function canReadSubmission(request, env, paperId, studentId) {
   if (await isPaperOwner(request, env, paperId)) return true;
-  const clientId = (request.headers.get("X-Client-Id") || "").trim();
+  const clientId = deviceClientId(request);
   if (clientId && clientId === studentId) return true;
   const session = await verifySession(request, env);
   if (!session) return false;
