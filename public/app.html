@@ -15,7 +15,7 @@
     <meta name="apple-mobile-web-app-title" content="刻度 隨手出題 隨時小測">
     <meta name="robots" content="noindex">
     <!-- 深淺色主題：同步載入，頁面畫出來之前就決定好顏色，不會先閃白再變黑 -->
-    <script src="js/theme.js?v=121"></script>
+    <script src="js/theme.js?v=122"></script>
     <!-- mammoth / SheetJS / html2canvas / jsPDF / docx 這五個加起來是首屏最重的一塊，
          但它們只有在「上傳檔案出題」跟「按下載」時才用得到。改成按需載入（見 loadScript()），
          首屏不再為了可能永遠不會按的按鈕付這筆流量。版本號都寫死，不用 @latest，
@@ -27,18 +27,18 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css" integrity="sha384-UVFvhZP7fWAENUPOoq61rJg5ef6QZW0k5vpAn71041/QS4STvUcJQCGNhStZLGx9" crossorigin="anonymous" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.2/src/duotone/style.css" integrity="sha384-UVFvhZP7fWAENUPOoq61rJg5ef6QZW0k5vpAn71041/QS4STvUcJQCGNhStZLGx9" crossorigin="anonymous" /></noscript>
     <link rel="stylesheet" href="assets/brand.css">
     <!-- 引導式出題（老師一步一頁）；改 guide.css／guide.js 時兩邊 ?v= 一起升 -->
-    <link rel="stylesheet" href="css/guide.css?v=121">
-    <link rel="stylesheet" href="css/custom-mix.css?v=121">
-    <link rel="stylesheet" href="css/passage.css?v=121">
+    <link rel="stylesheet" href="css/guide.css?v=122">
+    <link rel="stylesheet" href="css/custom-mix.css?v=122">
+    <link rel="stylesheet" href="css/passage.css?v=122">
     <!-- 原本的 <style> 整段搬到 css/，2026-10-21 -->
-    <link rel="stylesheet" href="css/app.css?v=121">
-    <link rel="stylesheet" href="css/sheet.css?v=121">
-    <link rel="stylesheet" href="css/projector.css?v=121">
+    <link rel="stylesheet" href="css/app.css?v=122">
+    <link rel="stylesheet" href="css/sheet.css?v=122">
+    <link rel="stylesheet" href="css/projector.css?v=122">
     <!-- Tailwind 預先建置的靜態檔（不再用 cdn.tailwindcss.com 在瀏覽器即時編譯）；重建方式見 ../tailwind/tailwind.config.js。放在其他樣式表之後，層疊順序跟原本 CDN 一致 -->
-    <link rel="stylesheet" href="css/tailwind.css?v=121">
+    <link rel="stylesheet" href="css/tailwind.css?v=122">
     <!-- 歡迎頁／身分頁（landing.css）與深色主題對主畫面的覆蓋（theme.css）；放最後，層疊上才蓋得過前面的寫死顏色 -->
-    <link rel="stylesheet" href="css/landing.css?v=121">
-    <link rel="stylesheet" href="css/theme.css?v=121">
+    <link rel="stylesheet" href="css/landing.css?v=122">
+    <link rel="stylesheet" href="css/theme.css?v=122">
 </head>
 <body class="text-slate-800">
 
@@ -113,23 +113,23 @@
 
             <div id="apiKeyBox" data-gstep="4" class="mb-8 bg-emerald-50/70 p-4 sm:p-5 rounded-xl border border-emerald-100">
                 <div class="flex justify-between items-start gap-2 mb-2">
-                    <label class="block font-bold text-lg text-emerald-800">🔑 你自己的 Google API Key（選填）</label>
+                    <label class="block font-bold text-lg text-emerald-800"><span class="ph-duotone ph-key"></span> 你自己的 Google API Key（選填）</label>
                     <button type="button" onclick="useBuiltinQuota()" class="lq-btn lq-btn-ghost text-sm px-3 py-1 flex-none" aria-label="收合這一塊，改用內建額度">收合 ▲</button>
                 </div>
                 <div class="flex gap-2">
                     <input type="password" id="userKey" onchange="localStorage.setItem('lun_key',this.value)" class="lq-input" placeholder="貼上您的 AIza... 金鑰（不填則使用刻度內建額度）">
-                    <button onclick="let x=document.getElementById('userKey');x.type=x.type==='password'?'text':'password'" class="lq-btn lq-btn-secondary px-3 text-lg" aria-label="顯示/隱藏金鑰">👁️</button>
+                    <button onclick="let x=document.getElementById('userKey');x.type=x.type==='password'?'text':'password'" class="lq-btn lq-btn-secondary px-3 text-lg" aria-label="顯示/隱藏金鑰"><span class="ph-duotone ph-eye"></span></button>
                 </div>
-                <p class="text-sm text-emerald-700 mt-2 font-bold">💡 不填：使用刻度內建額度，每次出題間隔 30 秒冷卻。填入自己的 Key：不受冷卻限制，用量算在自己的額度上。</p>
+                <p class="text-sm text-emerald-700 mt-2 font-bold"><span class="ph-duotone ph-lightbulb"></span> 不填：使用刻度內建額度，每次出題間隔 30 秒冷卻。填入自己的 Key：不受冷卻限制，用量算在自己的額度上。</p>
                 <div class="flex justify-between items-center mt-3 text-sm flex-wrap gap-2">
                     <div class="flex gap-4">
-                        <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-emerald-700 underline font-bold hover:text-emerald-900">👉 申請 Google API Key</a>
-                        <a href="https://youtube.com/shorts/Tv8jERHp7kM" target="_blank" class="text-blue-600 underline font-bold hover:text-blue-800">📚 申請教學</a>
+                        <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-emerald-700 underline font-bold hover:text-emerald-900"><span class="ph-duotone ph-arrow-right"></span> 申請 Google API Key</a>
+                        <a href="https://youtube.com/shorts/Tv8jERHp7kM" target="_blank" class="text-blue-600 underline font-bold hover:text-blue-800"><span class="ph-duotone ph-books"></span> 申請教學</a>
                     </div>
-                    <button onclick="window.forgetKey()" class="lq-btn lq-btn-danger text-xs px-3 py-1.5">🗑️ 清除記憶 / 登出</button>
+                    <button onclick="window.forgetKey()" class="lq-btn lq-btn-danger text-xs px-3 py-1.5"><span class="ph-duotone ph-trash"></span> 清除記憶 / 登出</button>
                 </div>
             </div>
-            <button type="button" id="showKeyBoxLink" data-gstep="4" onclick="showApiKeyBox()" class="hidden lq-btn lq-btn-ghost text-xs mb-8">🔑 其實我有自己的 API Key，改用這個</button>
+            <button type="button" id="showKeyBoxLink" data-gstep="4" onclick="showApiKeyBox()" class="hidden lq-btn lq-btn-ghost text-xs mb-8"><span class="ph-duotone ph-key"></span> 其實我有自己的 API Key，改用這個</button>
 
             <div class="mb-8" data-gstep="1">
                 <h3 class="section-title">選擇出題模式</h3>
@@ -174,7 +174,7 @@
                     <div id="gradeChips" class="lq-chip-wrap mt-1"></div>
                     <select id="grade" onchange="checkCustom(this, 'c_grade')" class="lq-input hidden">
                         <option value="" disabled selected>請選擇...</option>
-                        <option value="Custom">✍️ 自定義</option>
+                        <option value="Custom">自定義</option>
                         <optgroup label="國小"><option>國小一年級</option><option>國小二年級</option><option>國小三年級</option><option>國小四年級</option><option>國小五年級</option><option>國小六年級</option></optgroup>
                         <optgroup label="國中"><option>國中一年級</option><option>國中二年級</option><option>國中三年級</option></optgroup>
                         <optgroup label="高中"><option>高中一年級</option><option>高中二年級</option><option>高中三年級</option></optgroup>
@@ -194,7 +194,7 @@
                     <select id="publisher" onchange="checkCustom(this, 'c_publisher'); syncPublisherChips()" class="lq-input hidden">
                         <!-- value 是存進 localStorage / 拿去比對的鍵，改名時刻意不動，只改顯示文字 -->
                         <option value="由小綸自由發揮" selected>由刻度自由發揮 (不限版本)</option>
-                        <option value="Custom">✍️ 依照課本資訊填入</option>
+                        <option value="Custom">依照課本資訊填入</option>
                     </select>
                     <input type="text" id="c_publisher" class="input-custom lq-publisher-input mt-1" placeholder="依照教材版本填入" oninput="syncPublisherChips()">
                 </div>
@@ -207,7 +207,7 @@
 
             <div id="fileInputs" style="display:none;" class="mb-6" data-gstep="2">
                 <div onclick="document.getElementById('fUp').click()" class="border-2 border-dashed border-emerald-300 p-8 text-center cursor-pointer hover:bg-emerald-50 hover:border-emerald-400 rounded-xl mb-3 transition">
-                    <p class="text-xl text-emerald-600 font-bold">📂 點此選擇檔案 / 圖片</p>
+                    <p class="text-xl text-emerald-600 font-bold"><span class="ph-duotone ph-folder-open"></span> 點此選擇檔案 / 圖片</p>
                     <input type="file" id="fUp" multiple style="display:none;" onchange="handleFiles(this)">
                 </div>
                 <div id="fList" class="mt-3"></div>
@@ -219,7 +219,7 @@
                     <label class="font-bold text-sm">題數</label>
                     <select id="count" onchange="checkCustom(this, 'c_count')" class="lq-input">
                         <option value="5">5 題</option><option value="10" selected>10 題</option><option value="20">20 題</option><option value="25">25 題</option><option value="50">50 題</option><option value="100">100 題</option>
-                        <option value="Custom">✍️ 自定義</option>
+                        <option value="Custom">自定義</option>
                     </select>
                     <input type="number" id="c_count" class="input-custom" placeholder="請輸入數字">
                 </div>
@@ -238,8 +238,8 @@
                         <option value="全部配合題">全部配合題（連連看）</option>
                         <option value="全部排序題">全部排序題（排出先後順序）</option>
                         <option value="全部簡答題(計算題)">全部簡答題(計算題)</option>
-                        <option value="自選題數">🎛️ 自己指定每種題型題數</option>
-                        <option value="Custom">✍️ 自定義</option>
+                        <option value="自選題數">自己指定每種題型題數</option>
+                        <option value="Custom">自定義</option>
                     </select>
                     <input type="text" id="c_qType" class="input-custom" placeholder="例: 20題單選">
                 </div>
@@ -249,12 +249,12 @@
                          不是題目難度，跟「進階/挑戰」意思重疊，老師看不出高低順序。收斂成四階並各附情境說明。
                          （getDifficultyRubric() 仍保留「熟練」的定義，舊的儲存設定與分享連結不受影響） -->
                     <select id="difficulty" onchange="checkCustom(this, 'c_diff')" class="lq-input">
-                        <option value="基礎">🐣 基礎：課本原文、觀念複習</option>
-                        <option value="普通" selected>⚖️ 普通：標準段考難度</option>
-                        <option value="進階">🚀 進階：跨概念、需要推理</option>
-                        <option value="挑戰">🏆 挑戰：多步驟思考、情境轉換</option>
-                        <option value="混合">🌈 混合：由易到難，一份卷子看出程度</option>
-                        <option value="Custom">✍️ 自定義</option>
+                        <option value="基礎">基礎：課本原文、觀念複習</option>
+                        <option value="普通" selected>普通：標準段考難度</option>
+                        <option value="進階">進階：跨概念、需要推理</option>
+                        <option value="挑戰">挑戰：多步驟思考、情境轉換</option>
+                        <option value="混合">混合：由易到難，一份卷子看出程度</option>
+                        <option value="Custom">自定義</option>
                     </select>
                     <input type="text" id="c_diff" class="input-custom" placeholder="例: 進階">
                 </div>
@@ -276,7 +276,7 @@
 
             <!-- 主 CTA 獨佔一排。原本正下方並排三顆同樣醒目的按鈕在跟它搶焦點，
                  其中「清除所有條件」還是破壞性操作卻放在最順手的位置，已移到卡片右上角 -->
-            <button onclick="startGen()" id="btnGo" data-gstep="4" class="lq-btn lq-cta lq-btn-primary w-full py-4 rounded-xl text-xl">🚀 開始出題</button>
+            <button onclick="startGen()" id="btnGo" data-gstep="4" class="lq-btn lq-cta lq-btn-primary w-full py-4 rounded-xl text-xl"><span class="ph-duotone ph-rocket-launch"></span> 開始出題</button>
             <div class="flex justify-center gap-4 mt-3" data-gstep="4">
                 <button onclick="saveDefaultSettings()" class="lq-btn lq-btn-ghost text-sm px-3 py-2"><span class="ph-duotone ph-floppy-disk lq-icon-chip"></span> 記住這些條件</button>
                 <button onclick="copySettingsLink()" class="lq-btn lq-btn-ghost text-sm px-3 py-2"><span class="ph-duotone ph-link-simple lq-icon-chip"></span> 複製設定連結</button>
@@ -329,7 +329,7 @@
                         <button onclick="dlDoc(); closeDownloadMenu()" class="w-full text-left px-4 py-2 hover:bg-gray-100 text-sm flex items-center gap-2"><span class="ph-duotone ph-file-doc lq-icon text-blue-600"></span> Word 檔（題目卷＋答案卷，可編輯再印）</button>
                         <button onclick="dlPDF('quiz'); closeDownloadMenu()" class="w-full text-left px-4 py-2 hover:bg-gray-100 text-sm flex items-center gap-2"><span class="ph-duotone ph-file-pdf lq-icon text-red-600"></span> PDF 題目卷</button>
                         <button onclick="dlPDF('key'); closeDownloadMenu()" class="w-full text-left px-4 py-2 hover:bg-gray-100 text-sm flex items-center gap-2"><span class="ph-duotone ph-file-pdf lq-icon text-red-600"></span> PDF 答案卷</button>
-                        <div class="px-4 py-2 text-xs text-gray-400 border-t">Word 檔裡題目卷在前，答案與解析另起新頁。<br>🖨️ 要列印請先下載，再用 Word 或 PDF 閱讀器的列印功能</div>
+                        <div class="px-4 py-2 text-xs text-gray-400 border-t">Word 檔裡題目卷在前，答案與解析另起新頁。<br><span class="ph-duotone ph-printer"></span> 要列印請先下載，再用 Word 或 PDF 閱讀器的列印功能</div>
                     </div>
                 </div>
                 <!-- 原本是「分享 ▾」下拉，裡面四個選項（學生連結/家長連結/測驗代碼/儀表板）
@@ -356,7 +356,7 @@
         <!-- 提示從工具列裡搬出來：它在那裡佔了一整段寬度，窄螢幕還會逼出一整行。
              放在試卷正上方反而更貼近它要講的東西，也讓老師關掉就不再打擾 -->
         <div id="editHint" class="lq-edit-hint no-print mt-4 hidden">
-            <span>💡 這是列印用的版面。要修改題目、選項、答案，請按上方「編輯題目」，改完線上作答、分享、Word、PDF 都會一起更新。</span>
+            <span><span class="ph-duotone ph-lightbulb"></span> 這是列印用的版面。要修改題目、選項、答案，請按上方「編輯題目」，改完線上作答、分享、Word、PDF 都會一起更新。</span>
             <button type="button" onclick="dismissEditHint()" aria-label="不再顯示這個提示">知道了 ✕</button>
         </div>
         <div id="paperContainer" class="max-w-5xl mx-auto pt-2"></div>
@@ -366,7 +366,7 @@
     <div id="historyModal" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-[100] flex items-center justify-center p-4 no-print">
         <div class="lq-card max-w-lg w-full max-h-[80vh] overflow-y-auto p-6" style="box-shadow: var(--lq-shadow-lg);">
             <div class="flex justify-between items-center mb-4">
-                <h3 class="font-bold text-lg">🏫 我的教室</h3>
+                <h3 class="font-bold text-lg"><span class="ph-duotone ph-buildings"></span> 我的教室</h3>
                 <button onclick="closeHistory()" class="lq-btn lq-btn-ghost text-2xl leading-none px-2 py-0" aria-label="關閉">&times;</button>
             </div>
             <div id="historyList"></div>
@@ -378,7 +378,7 @@
     <div id="accountModal" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-[100] flex items-center justify-center p-4 no-print">
         <div class="lq-card max-w-md w-full max-h-[85vh] overflow-y-auto p-6" style="box-shadow: var(--lq-shadow-lg);">
             <div class="flex justify-between items-center mb-4">
-                <h3 class="font-bold text-lg" id="accountModalTitle">👤 帳號</h3>
+                <h3 class="font-bold text-lg" id="accountModalTitle"><span class="ph-duotone ph-user"></span> 帳號</h3>
                 <button onclick="closeAccountModal()" class="lq-btn lq-btn-ghost text-2xl leading-none px-2 py-0" aria-label="關閉">&times;</button>
             </div>
             <div id="accountModalBody"></div>
@@ -389,7 +389,7 @@
     <div id="classHistoryModal" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-[100] flex items-center justify-center p-4 no-print">
         <div class="lq-card max-w-lg w-full max-h-[80vh] overflow-y-auto p-6" style="box-shadow: var(--lq-shadow-lg);">
             <div class="flex justify-between items-center mb-4">
-                <h3 class="font-bold text-lg">📚 班級歷史（最多50份）</h3>
+                <h3 class="font-bold text-lg"><span class="ph-duotone ph-books"></span> 班級歷史（最多50份）</h3>
                 <button onclick="closeClassHistory()" class="lq-btn lq-btn-ghost text-2xl leading-none px-2 py-0" aria-label="關閉">&times;</button>
             </div>
             <div id="classHistoryList"></div>
@@ -410,7 +410,7 @@
     <div id="editItemsModal" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-[100] flex items-center justify-center p-4 no-print">
         <div class="lq-card w-full max-h-[80vh] overflow-y-auto p-5" style="max-width:44rem;box-shadow: var(--lq-shadow-lg);">
             <div class="flex justify-between items-center mb-3">
-                <h3 id="eiHeading" class="font-bold text-lg">✏️ 編輯題目</h3>
+                <h3 id="eiHeading" class="font-bold text-lg"><span class="ph-duotone ph-pencil-simple"></span> 編輯題目</h3>
                 <button type="button" onclick="closeEditItems()" class="text-gray-400 hover:text-gray-600 text-xl" aria-label="關閉">✕</button>
             </div>
             <label class="text-xs text-gray-500">試卷標題</label>
@@ -434,7 +434,7 @@
     <div id="sendQuizModal" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-[100] flex items-center justify-center p-4 no-print">
         <div class="lq-card max-w-lg w-full max-h-[88vh] overflow-y-auto p-6" style="box-shadow: var(--lq-shadow-lg);">
             <div class="flex justify-between items-center mb-4">
-                <h3 class="font-bold text-lg">📤 發送這份測驗</h3>
+                <h3 class="font-bold text-lg"><span class="ph-duotone ph-paper-plane-tilt"></span> 發送這份測驗</h3>
                 <button onclick="closeSendQuizModal()" class="lq-btn lq-btn-ghost text-2xl leading-none px-2 py-0" aria-label="關閉">&times;</button>
             </div>
             <div id="sendQuizBody"></div>
@@ -448,7 +448,7 @@
     <div id="quizEntryModal" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-[100] flex items-center justify-center p-4 no-print">
         <div class="lq-card max-w-md w-full max-h-[85vh] overflow-y-auto p-6" style="box-shadow: var(--lq-shadow-lg);">
             <div class="flex justify-between items-center mb-4">
-                <h3 class="font-bold text-lg" id="quizEntryTitle">📱 你是哪一種身分？</h3>
+                <h3 class="font-bold text-lg" id="quizEntryTitle"><span class="ph-duotone ph-device-mobile"></span> 你是哪一種身分？</h3>
                 <button onclick="closeQuizEntryModal()" class="lq-btn lq-btn-ghost text-2xl leading-none px-2 py-0" aria-label="關閉">&times;</button>
             </div>
             <div id="quizEntryBody"></div>
@@ -459,7 +459,7 @@
     <div id="proctorModal" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-[100] flex items-center justify-center p-4 no-print">
         <div class="lq-card max-w-lg w-full max-h-[85vh] overflow-y-auto p-6" style="box-shadow: var(--lq-shadow-lg);">
             <div class="flex justify-between items-center mb-4">
-                <h3 class="font-bold text-lg">🔍 監考式即時監看</h3>
+                <h3 class="font-bold text-lg"><span class="ph-duotone ph-magnifying-glass"></span> 監考式即時監看</h3>
                 <button onclick="closeProctorModal()" class="lq-btn lq-btn-ghost text-2xl leading-none px-2 py-0" aria-label="關閉">&times;</button>
             </div>
             <div id="proctorModalBody"><div class="text-center text-gray-500 py-8">⏳ 載入中...</div></div>
@@ -470,12 +470,12 @@
     <div id="superadminModal" class="hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-[100] flex items-center justify-center p-4 no-print">
         <div class="lq-card max-w-3xl w-full max-h-[85vh] overflow-y-auto p-6" style="box-shadow: var(--lq-shadow-lg);">
             <div class="flex justify-between items-center mb-4">
-                <h3 class="font-bold text-lg">🛡️ 帳號管理後台</h3>
+                <h3 class="font-bold text-lg"><span class="ph-duotone ph-shield-check"></span> 帳號管理後台</h3>
                 <button onclick="closeSuperadminPanel()" class="lq-btn lq-btn-ghost text-2xl leading-none px-2 py-0" aria-label="關閉">&times;</button>
             </div>
             <div class="flex gap-2 mb-4 flex-wrap">
                 <input id="adminSearchInput" class="lq-input" style="flex:1;min-width:12rem;" placeholder="搜尋帳號/顯示名稱" oninput="debounceAdminSearch()">
-                <button onclick="openAdminCreateForm()" class="lq-btn lq-btn-primary px-4 whitespace-nowrap">➕ 建立帳號</button>
+                <button onclick="openAdminCreateForm()" class="lq-btn lq-btn-primary px-4 whitespace-nowrap"><span class="ph-duotone ph-plus"></span> 建立帳號</button>
             </div>
             <div id="adminUsersList"></div>
         </div>
@@ -485,7 +485,7 @@
     <div id="adminCreateModal" class="hidden fixed inset-0 bg-black/50 z-[110] flex items-center justify-center p-4 no-print">
         <div class="lq-card max-w-md w-full p-6">
             <div class="flex justify-between items-center mb-4">
-                <h3 class="font-bold text-lg">➕ 建立帳號</h3>
+                <h3 class="font-bold text-lg"><span class="ph-duotone ph-plus"></span> 建立帳號</h3>
                 <button onclick="closeAdminCreateForm()" class="lq-btn lq-btn-ghost text-2xl leading-none px-2 py-0" aria-label="關閉">&times;</button>
             </div>
             <div id="adminCreateBody"></div>
@@ -496,7 +496,7 @@
     <div id="adminEditModal" class="hidden fixed inset-0 bg-black/50 z-[110] flex items-center justify-center p-4 no-print">
         <div class="lq-card max-w-md w-full p-6">
             <div class="flex justify-between items-center mb-4">
-                <h3 class="font-bold text-lg">✏️ 編輯帳號</h3>
+                <h3 class="font-bold text-lg"><span class="ph-duotone ph-pencil-simple"></span> 編輯帳號</h3>
                 <button onclick="closeAdminEditForm()" class="lq-btn lq-btn-ghost text-2xl leading-none px-2 py-0" aria-label="關閉">&times;</button>
             </div>
             <div id="adminEditBody"></div>
@@ -504,42 +504,42 @@
     </div>
 
     <!-- 主程式：原本整段寫在這裡，2026-10-21 依功能拆成 js/ 底下的檔案；順序就是原本的先後，不能調換（後面的檔會用到前面宣告的變數） -->
-    <script src="js/common.js?v=121"></script>
-    <script src="js/mathtext.js?v=121"></script>
-    <script src="js/speak.js?v=121"></script>
-    <script src="js/live-stats.js?v=121"></script>
-    <script src="js/live-scores.js?v=121"></script>
-    <script src="js/qtypes.js?v=121"></script>
-    <script src="js/core.js?v=121"></script>
-    <script src="js/dialog.js?v=121"></script>
-    <script src="js/entry.js?v=121"></script>
-    <script src="js/home.js?v=121"></script>
-    <script src="js/share.js?v=121"></script>
-    <script src="js/settings.js?v=121"></script>
-    <script src="js/passage.js?v=121"></script>
-    <script src="js/custom-mix.js?v=121"></script>
-    <script src="js/generate.js?v=121"></script>
-    <script src="js/sheet.js?v=121"></script>
-    <script src="js/page-images.js?v=121"></script>
-    <script src="js/edit-items.js?v=121"></script>
-    <script src="js/ai-grade.js?v=121"></script>
-    <script src="js/answer.js?v=121"></script>
-    <script src="js/scoring.js?v=121"></script>
-    <script src="js/rewards.js?v=121"></script>
-    <script src="js/teacher-preview.js?v=121"></script>
-    <script src="js/projector.js?v=121"></script>
-    <script src="js/answer-qtypes.js?v=121"></script>
-    <script src="js/server-grade.js?v=121"></script>
-    <script src="js/answer-draft.js?v=121"></script>
-    <script src="js/bank.js?v=121"></script>
-    <script src="js/handoff.js?v=121"></script>
-    <script src="js/router.js?v=121"></script>
-    <script src="js/export.js?v=121"></script>
-    <script src="js/account.js?v=121"></script>
-    <script src="js/classes.js?v=121"></script>
-    <script src="js/admin.js?v=121"></script>
+    <script src="js/common.js?v=122"></script>
+    <script src="js/mathtext.js?v=122"></script>
+    <script src="js/speak.js?v=122"></script>
+    <script src="js/live-stats.js?v=122"></script>
+    <script src="js/live-scores.js?v=122"></script>
+    <script src="js/qtypes.js?v=122"></script>
+    <script src="js/core.js?v=122"></script>
+    <script src="js/dialog.js?v=122"></script>
+    <script src="js/entry.js?v=122"></script>
+    <script src="js/home.js?v=122"></script>
+    <script src="js/share.js?v=122"></script>
+    <script src="js/settings.js?v=122"></script>
+    <script src="js/passage.js?v=122"></script>
+    <script src="js/custom-mix.js?v=122"></script>
+    <script src="js/generate.js?v=122"></script>
+    <script src="js/sheet.js?v=122"></script>
+    <script src="js/page-images.js?v=122"></script>
+    <script src="js/edit-items.js?v=122"></script>
+    <script src="js/ai-grade.js?v=122"></script>
+    <script src="js/answer.js?v=122"></script>
+    <script src="js/scoring.js?v=122"></script>
+    <script src="js/rewards.js?v=122"></script>
+    <script src="js/teacher-preview.js?v=122"></script>
+    <script src="js/projector.js?v=122"></script>
+    <script src="js/answer-qtypes.js?v=122"></script>
+    <script src="js/server-grade.js?v=122"></script>
+    <script src="js/answer-draft.js?v=122"></script>
+    <script src="js/bank.js?v=122"></script>
+    <script src="js/handoff.js?v=122"></script>
+    <script src="js/router.js?v=122"></script>
+    <script src="js/export.js?v=122"></script>
+    <script src="js/account.js?v=122"></script>
+    <script src="js/classes.js?v=122"></script>
+    <script src="js/admin.js?v=122"></script>
 <!-- ==================== 紙本卷拍照轉題目（js/ocr-teacher.js） ==================== -->
-<link rel="stylesheet" href="css/ocr.css?v=121">
+<link rel="stylesheet" href="css/ocr.css?v=122">
 <div id="ocrApp" class="hidden min-h-screen bg-gray-50 no-print">
   <div class="max-w-3xl mx-auto p-4">
     <div class="flex flex-wrap items-center gap-2 mb-4">
@@ -558,7 +558,7 @@
         <div class="flex items-center justify-between flex-wrap gap-x-3 mb-2"><b>① 題目卷（必填）</b><span id="ocrQCount" class="text-sm text-gray-500 whitespace-nowrap"></span></div>
         <p class="text-sm text-gray-600 mb-3">拍照或選檔案都可以，也能直接丟 PDF。一頁一張，最多 12 頁。</p>
         <input type="file" id="ocrQFile" multiple accept="image/*,application/pdf" style="display:none" onchange="ocrAddFiles('q', this)">
-        <button class="pp-btn pp-btn-main" onclick="document.getElementById('ocrQFile').click()">📷 拍照或選擇題目卷</button>
+        <button class="pp-btn pp-btn-main" onclick="document.getElementById('ocrQFile').click()"><span class="ph-duotone ph-camera"></span> 拍照或選擇題目卷</button>
         <div id="ocrQThumbs" class="ocr-thumbs"></div>
       </div>
 
@@ -566,7 +566,7 @@
         <div class="flex items-center justify-between flex-wrap gap-x-3 mb-2"><b>② 答案卷（選填，建議上傳）</b><span id="ocrACount" class="text-sm text-gray-500 whitespace-nowrap"></span></div>
         <p class="text-sm text-gray-600 mb-3">有答案卷的話，AI 會以它為準填入每題答案與解析，批改最準。沒有的話，AI 會自己解題，答案要請你再核對。</p>
         <input type="file" id="ocrAFile" multiple accept="image/*,application/pdf" style="display:none" onchange="ocrAddFiles('a', this)">
-        <button class="pp-btn pp-btn-ghost" onclick="document.getElementById('ocrAFile').click()">📄 上傳答案卷</button>
+        <button class="pp-btn pp-btn-ghost" onclick="document.getElementById('ocrAFile').click()"><span class="ph-duotone ph-file-text"></span> 上傳答案卷</button>
         <div id="ocrAThumbs" class="ocr-thumbs"></div>
       </div>
 
@@ -587,7 +587,7 @@
 <!-- ==================== 原卷直上：老師編輯 / 學生作答 / 老師批改 ====================
      學 Kami 的「把靜態文件變成互動作業」，但 AI 大腦用我們自己的（Kami 的 Questions AI 要付費）。
      刻意做成獨立的三個畫面 + 獨立的 script，跟原本的出題流程互不干擾。 -->
-<link rel="stylesheet" href="css/paper.css?v=121">
+<link rel="stylesheet" href="css/paper.css?v=122">
 
 <div id="paperApp" class="hidden min-h-screen bg-gray-50 no-print">
   <!-- ---------- 老師：上傳原卷、調作答區 ---------- -->
@@ -604,7 +604,7 @@
       <figure class="lq-photo-tip"><img src="assets/illust/paper-photo-guide.webp" alt="" class="lq-illust" loading="lazy"><figcaption>拍照小訣竅：手機在正上方、紙張放平、四邊都拍進畫面，辨識最準。</figcaption></figure>
       <div onclick="document.getElementById('ppFile').click()"
            class="border-2 border-dashed border-emerald-300 p-6 text-center cursor-pointer hover:bg-emerald-50 rounded-xl">
-        <p class="text-lg text-emerald-600 font-bold">📂 點此選擇卷子（圖片或 PDF）</p>
+        <p class="text-lg text-emerald-600 font-bold"><span class="ph-duotone ph-folder-open"></span> 點此選擇卷子（圖片或 PDF）</p>
       </div>
       <input type="file" id="ppFile" multiple accept="image/*,application/pdf" style="display:none" onchange="ppHandleFiles(this)">
       <div id="ppUploadStatus" class="text-sm mt-2"></div>
@@ -618,9 +618,9 @@
           <span class="text-amber-700 font-bold">AI 抓不準是正常的</span>，它只負責省掉你從零開始框的力氣。
         </p>
         <div class="flex flex-wrap gap-2 items-center">
-          <button class="pp-btn pp-btn-main" onclick="ppDetect()">🤖 AI 自動抓這一頁</button>
-          <button class="pp-btn pp-btn-ghost" onclick="ppAddRegion()">➕ 自己加一個框</button>
-          <button class="pp-btn pp-btn-ghost" onclick="ppDeleteSelected()">🗑️ 刪除選取的框</button>
+          <button class="pp-btn pp-btn-main" onclick="ppDetect()"><span class="ph-duotone ph-robot"></span> AI 自動抓這一頁</button>
+          <button class="pp-btn pp-btn-ghost" onclick="ppAddRegion()"><span class="ph-duotone ph-plus"></span> 自己加一個框</button>
+          <button class="pp-btn pp-btn-ghost" onclick="ppDeleteSelected()"><span class="ph-duotone ph-trash"></span> 刪除選取的框</button>
           <span id="ppPageTabs" class="flex flex-wrap gap-1 ml-auto"></span>
         </div>
         <div id="ppDetectStatus" class="text-sm mt-2"></div>
@@ -638,8 +638,8 @@
           </div>
           <div class="pp-card">
             <div class="font-bold mb-2">④ 派給學生</div>
-            <button class="pp-btn pp-btn-main w-full mb-2" onclick="ppPublish()">🔗 產生學生作答連結</button>
-            <button class="pp-btn pp-btn-ghost w-full" onclick="ppOpenGrading()">📝 打開批改台</button>
+            <button class="pp-btn pp-btn-main w-full mb-2" onclick="ppPublish()"><span class="ph-duotone ph-link-simple"></span> 產生學生作答連結</button>
+            <button class="pp-btn pp-btn-ghost w-full" onclick="ppOpenGrading()"><span class="ph-duotone ph-note-pencil"></span> 打開批改台</button>
             <div id="ppPublishBox" class="text-sm mt-2"></div>
           </div>
         </div>
@@ -663,7 +663,7 @@
     </div>
     <div id="ppStuBody" class="hidden">
       <div id="ppStuStages"></div>
-      <button id="ppStuSubmitBtn" class="pp-btn pp-btn-main w-full my-4" onclick="ppStuSubmit()">✅ 送出答案</button>
+      <button id="ppStuSubmitBtn" class="pp-btn pp-btn-main w-full my-4" onclick="ppStuSubmit()"><span class="ph-duotone ph-check-circle"></span> 送出答案</button>
     </div>
     <div id="ppStuResult" class="hidden pp-card"></div>
   </div>
@@ -673,7 +673,7 @@
     <div class="flex flex-wrap items-center gap-2 mb-4">
       <button class="pp-btn pp-btn-ghost" onclick="paperExit()">← 回上一頁</button>
       <div id="ppGradeTitle" class="font-bold text-lg"></div>
-      <button class="pp-btn pp-btn-ghost ml-auto" onclick="ppLoadSubmissions()">🔄 重新整理</button>
+      <button class="pp-btn pp-btn-ghost ml-auto" onclick="ppLoadSubmissions()"><span class="ph-duotone ph-arrows-clockwise"></span> 重新整理</button>
     </div>
     <div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
       <div class="lg:col-span-1"><div class="pp-card"><div class="font-bold mb-2">學生</div><div id="ppSubList" class="text-sm"></div></div></div>
@@ -682,12 +682,12 @@
   </div>
 </div>
 
-<script src="js/ocr-teacher.js?v=121"></script>
-<script src="js/paper-teacher.js?v=121"></script>
-<script src="js/paper-student.js?v=121"></script>
-<script src="js/paper-focus.js?v=121"></script>
+<script src="js/ocr-teacher.js?v=122"></script>
+<script src="js/paper-teacher.js?v=122"></script>
+<script src="js/paper-student.js?v=122"></script>
+<script src="js/paper-focus.js?v=122"></script>
     <!-- 引導式出題（要在 window.onload 之前載入，onload 會呼叫 Guide.start()） -->
-    <script src="js/guide.js?v=121"></script>
+    <script src="js/guide.js?v=122"></script>
 
 </body>
 </html>

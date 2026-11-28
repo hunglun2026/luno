@@ -3,20 +3,20 @@
         let cooldownTimer = null;
         function startCooldownUI(seconds) {
             const btn = document.getElementById('btnGo');
-            const original = "🚀 開始出題";
+            const original = '<span class="ph-duotone ph-rocket-launch"></span> 開始出題';
             let remaining = Math.max(1, Math.ceil(seconds));
             btn.disabled = true;
             document.getElementById('barBox').classList.add('hidden');
             document.getElementById('status').innerText = "";
             if (cooldownTimer) clearInterval(cooldownTimer);
             const tick = () => {
-                btn.innerText = "⏳ 冷卻中，請等待 " + remaining + " 秒";
+                btn.innerHTML = '<span class="ph-duotone ph-hourglass-medium"></span> 冷卻中，請等待 ' + remaining + ' 秒';
                 remaining--;
                 if (remaining < 0) {
                     clearInterval(cooldownTimer);
                     cooldownTimer = null;
                     btn.disabled = false;
-                    btn.innerText = original;
+                    btn.innerHTML = original;
                 }
             };
             tick();
@@ -120,7 +120,7 @@
         function setGenBusy(on) {
             const btn = document.getElementById('btnGo');
             btn.disabled = on;
-            btn.innerText = on ? "✏️ 小度 努力出題中..." : "🚀 開始出題";
+            btn.innerHTML = on ? '<span class="ph-duotone ph-pencil-simple"></span> 小度 努力出題中...' : '<span class="ph-duotone ph-rocket-launch"></span> 開始出題';
             // 運算中直接亮四色跑馬燈邊框：這時按鈕是disabled，滑鼠移過去也不會觸發hover特效
             btn.classList.toggle('is-working', on);
             document.getElementById('barBox').classList.toggle('hidden', !on);

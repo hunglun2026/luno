@@ -96,8 +96,23 @@
             handoffResetAnswers();
         }
 
+        // 連續錯 5 次（密碼或算式都算）鎖 1 分鐘，擋住學生一個一個試 4 位數；成功解鎖就歸零（2026-11-28 對抗審查）
+        const HANDOFF_MAX_FAILS = 5, HANDOFF_LOCK_MS = 60000;
+        function handoffLockLeft() {
+            const left = ((window.handoff && window.handoff.lockUntil) || 0) - Date.now();
+            return left > 0 ? Math.ceil(left / 1000) : 0;
+        }
+        function handoffNoteFail() {
+            const h = window.handoff;
+            h.fails = (h.fails || 0) + 1;
+            if (h.fails >= HANDOFF_MAX_FAILS) { h.fails = 0; h.lockUntil = Date.now() + HANDOFF_LOCK_MS; return true; }
+            return false;
+        }
+
         async function handoffUnlock() {
             if (!handoffActive()) return;
+            const wait = handoffLockLeft();
+            if (wait > 0) { lqAlert('錯太多次了，請等 ' + wait + ' 秒再試'); return; }
             const input = await askText('請輸入家長／教師密碼（4 位數字）。忘記密碼請留空，直接按確定，改用算式驗證。', { secret: true });
             if (input === null) return;
             if (String(input).trim() === '') {
@@ -105,7 +120,7 @@
                 return;
             }
             if (String(input).trim() !== window.handoff.pin) {
-                lqAlert('密碼不對');
+                lqAlert(handoffNoteFail() ? '錯太多次了，鎖定 1 分鐘' : '密碼不對');
                 return;
             }
             endHandoff();
@@ -117,7 +132,7 @@
             const a = 23 + Math.floor(Math.random() * 67), b = 6 + Math.floor(Math.random() * 4);
             const ans = await askText('家長／教師驗證：請算出 ' + a + ' × ' + b + ' = ?');
             if (ans === null) return false;
-            if (String(ans).trim() !== String(a * b)) { lqAlert('答案不對，請再試一次'); return false; }
+            if (String(ans).trim() !== String(a * b)) { lqAlert(handoffNoteFail() ? '錯太多次了，鎖定 1 分鐘' : '答案不對，請再試一次'); return false; }
             return true;
         }
 
