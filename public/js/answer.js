@@ -236,10 +236,11 @@
             html += "<div class='lq-card p-4 mb-4" + (loggedStudent || teacherPreview ? " hidden" : "") + "' id='ansInfoBox' oninput='pushLiveProgress()'>" +
                 "<div class='text-sm mb-2' style='" + (window.isSharedView ? "font-weight:700;color:var(--hl-blue);" : "color:#6b7280;") + "'>👤 " + (window.isSharedView ? "先輸入你的座號或暱稱（必填，不用寫全名），老師才知道是誰在寫" : "填寫資料（選填，方便老師/家長核對是誰寫的）") + "</div>" +
                 "<div class='grid grid-cols-2 sm:grid-cols-4 gap-2'>" +
-                "<input id='ansStuGrade' placeholder='年級' class='lq-input text-sm py-1.5'>" +
-                "<input id='ansStuClass' placeholder='班級' value='" + stuClass + "' class='lq-input text-sm py-1.5'>" +
-                "<input id='ansStuSeat' placeholder='座號' class='lq-input text-sm py-1.5'>" +
-                "<input id='ansStuName' placeholder='" + (window.isSharedView ? "座號或暱稱（必填）" : "姓名") + "' maxlength='20' value='" + stuName + "' class='lq-input text-sm py-1.5'>" +
+                (window.isSharedView ? "<input id='ansStuName' placeholder='座號或暱稱（必填）' maxlength='20' value='" + stuName + "' class='lq-input text-sm py-1.5 col-span-2 sm:col-span-4' style='font-weight:700;'>" : "") +
+                "<input id='ansStuGrade' placeholder='年級" + (window.isSharedView ? "（選填）" : "") + "' class='lq-input text-sm py-1.5'>" +
+                "<input id='ansStuClass' placeholder='班級" + (window.isSharedView ? "（選填）" : "") + "' value='" + stuClass + "' class='lq-input text-sm py-1.5'>" +
+                "<input id='ansStuSeat' placeholder='座號" + (window.isSharedView ? "（選填）" : "") + "' class='lq-input text-sm py-1.5" + (window.isSharedView ? " col-span-2 sm:col-span-2" : "") + "'>" +
+                (window.isSharedView ? "" : "<input id='ansStuName' placeholder='姓名' maxlength='20' value='" + stuName + "' class='lq-input text-sm py-1.5'>") +
                 "</div>" +
                 "<div style='font-size:0.75rem;color:#5f6368;margin-top:0.5rem;line-height:1.5;'>這些資料只給出這份測驗的老師或家長看，用途與保存期限見<a href='privacy.html' target='_blank' rel='noopener' style='color:#1A73E8;text-decoration:underline;'>個人資料蒐集告知</a>。</div></div>";
 

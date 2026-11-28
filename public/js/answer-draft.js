@@ -96,6 +96,9 @@ function draftRestore(d) {
         if (!d) return;
         const n = draftRestore(d);
         origProgress();   // 只更新進度條，不用立刻再存一次
+        // 重新整理時 renderAnswerMode 會先用空白資料上報一次，老師的監看就變成「未填名字 0 題」，
+        // 要等學生按「開始測驗」才恢復；填回暫存後立刻補報一次（2026-11-28 手機實測抓到）
+        if ((n > 0 || Object.keys(d.info || {}).length) && typeof pushLiveProgress === 'function') pushLiveProgress(true);
         const start = document.getElementById('ansStartScreen');
         if (start && (n > 0 || Object.keys(d.info || {}).length)) {
             const note = document.createElement('div');

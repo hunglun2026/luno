@@ -126,7 +126,8 @@
             document.getElementById('barBox').classList.toggle('hidden', !on);
             document.getElementById('loadingAnim').classList.toggle('hidden', !on);
             document.getElementById('loadingAnim').classList.toggle('flex', on);
-            if (!on) document.getElementById('status').innerText = "";
+            // 開始時先講大概要等多久，老師才不會以為當掉（進度文字之後會覆蓋這行）
+            document.getElementById('status').innerText = on ? "AI 正在出題，通常需要 20 秒到 1 分鐘，請不要關閉畫面" : "";
         }
 
         // 依題型與題數算出實際題型描述、每批題數、批數、每題配分

@@ -299,7 +299,7 @@
                 "</div>" +
                 "<div id='liveScoresBody'></div>" +
                 "<div id='liveStatsBody'></div>" +
-                "<div id='liveDashboardBody'><div class='text-center text-white py-10'>⏳ 載入中...</div></div></div>";
+                "<div id='liveDashboardBody' style='padding-bottom:5rem;'><div class='text-center text-white py-10'>⏳ 載入中...</div></div></div>";
 
             liveShowQuizCode(shareId);
             window.livePollIntervalMs = 3000;

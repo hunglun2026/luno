@@ -252,7 +252,7 @@
            避免像上一版一樣太細緻反而完全看不出來有改過 */
         .sticky-header {
             position: relative;
-            background: linear-gradient(135deg, rgba(11,17,32,0.97) 0%, rgba(30,43,71,0.97) 50%, rgba(11,17,32,0.97) 100%);
+            background: linear-gradient(135deg, rgb(11,17,32) 0%, rgb(30,43,71) 50%, rgb(11,17,32) 100%);
         }
         .sticky-header::after {
             content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 3px;
